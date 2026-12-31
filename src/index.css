@@ -2,15 +2,15 @@
 
 @layer base {
   :root {
-    --color-gold: #C6A46A;
-    --color-gold-deep: #A98245;
-    --color-ivory: #FAF7F0;
-    --color-cream: #F3EDE2;
+    --color-navy: #183B63;
+    --color-blue: #2878C7;
+    --color-blue-light: #EAF2FA;
+    --color-bg: #F5F7FA;
     --color-surface: #FFFFFF;
-    --color-espresso: #302820;
-    --color-taupe: #8A7B6B;
-    --color-border: #E7DED1;
-    --color-success: #27845B;
+    --color-text: #172333;
+    --color-text-secondary: #687789;
+    --color-border: #E2E8F0;
+    --color-success: #16845B;
     --color-warning: #C58A32;
     --color-error: #C94C4C;
   }
@@ -18,15 +18,15 @@
   html {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     font-size: 14px;
-    color: #302820;
-    background-color: #FAF7F0;
+    color: #172333;
+    background-color: #F5F7FA;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #FAF7F0;
-    color: #302820;
+    background-color: #F5F7FA;
+    color: #172333;
     overflow-x: hidden;
   }
 }
@@ -229,6 +229,105 @@
   animation: ctaExploreShine 4.2s ease-in-out 1s infinite;
 }
 
+@keyframes novaCtaPulse {
+  0%, 100% {
+    box-shadow: 0 8px 22px rgba(24, 59, 99, 0.25), 0 0 0 0 rgba(40, 120, 199, 0.45);
+  }
+  45% {
+    box-shadow: 0 12px 28px rgba(24, 59, 99, 0.34), 0 0 0 12px rgba(40, 120, 199, 0);
+  }
+  75% {
+    box-shadow: 0 8px 22px rgba(24, 59, 99, 0.25), 0 0 0 0 rgba(40, 120, 199, 0);
+  }
+}
+
+.nova-explore-cta {
+  position: relative;
+  overflow: hidden;
+  animation: ctaExploreEntrance 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+    novaCtaPulse 3s ease-in-out 0.6s infinite;
+}
+
+.nova-explore-cta:hover {
+  animation: none;
+  box-shadow: 0 16px 34px rgba(24, 59, 99, 0.36), 0 0 0 4px rgba(40, 120, 199, 0.22);
+}
+
+.nova-explore-cta::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 44%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: ctaExploreShine 4.2s ease-in-out 1s infinite;
+}
+
+@keyframes novaAiPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 14px 32px rgba(24, 59, 99, 0.38), 0 0 0 0 rgba(40, 120, 199, 0.58);
+  }
+  45% {
+    transform: scale(1.03);
+    box-shadow: 0 18px 40px rgba(24, 59, 99, 0.48), 0 0 0 18px rgba(40, 120, 199, 0);
+  }
+  75% {
+    transform: scale(1);
+    box-shadow: 0 14px 32px rgba(24, 59, 99, 0.38), 0 0 0 0 rgba(40, 120, 199, 0);
+  }
+}
+
+@keyframes novaChatOpen {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nova-ai-launcher {
+  position: relative;
+  overflow: hidden;
+  animation: novaAiPulse 2.8s ease-in-out infinite;
+}
+
+.nova-ai-launcher::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 0;
+  width: 44%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: ctaExploreShine 4s ease-in-out 0.8s infinite;
+}
+
+.nova-ai-launcher:hover {
+  animation: none;
+  box-shadow: 0 22px 46px rgba(24, 59, 99, 0.52), 0 0 0 5px rgba(40, 120, 199, 0.3);
+}
+
+.nova-chat-window-in {
+  animation: novaChatOpen 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-toast-in,
   .animate-bell-ring,
@@ -237,7 +336,12 @@
   .cta-record-sale::after,
   .cta-record-sale-icon,
   .cta-explore-demo,
-  .cta-explore-demo::after {
+  .cta-explore-demo::after,
+  .nova-explore-cta,
+  .nova-explore-cta::after,
+  .nova-ai-launcher,
+  .nova-ai-launcher::after,
+  .nova-chat-window-in {
     animation: none !important;
     transition: none !important;
   }

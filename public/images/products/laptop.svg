@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" rx="16" fill="#EAF2FA"/>
+  <ellipse cx="200" cy="242" rx="138" ry="13" fill="#183B63" fill-opacity="0.12"/>
+  <rect x="78" y="54" width="244" height="156" rx="12" fill="#183B63"/>
+  <rect x="86" y="62" width="228" height="140" rx="6" fill="url(#laptopScreen)"/>
+  <circle cx="200" cy="58" r="2.2" fill="#687789"/>
+  <rect x="108" y="88" width="90" height="12" rx="6" fill="#FFFFFF" fill-opacity="0.88"/>
+  <rect x="108" y="108" width="142" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="108" y="124" width="112" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.4"/>
+  <rect x="108" y="148" width="64" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.92"/>
+  <path d="M54 212H346L334 228C331 232 326 234 320 234H80C74 234 69 232 66 228L54 212Z" fill="#CBD5E1"/>
+  <rect x="168" y="214" width="64" height="6" rx="3" fill="#94A3B8"/>
+  <defs>
+    <linearGradient id="laptopScreen" x1="86" y1="62" x2="314" y2="202" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#183B63"/>
+      <stop offset="1" stop-color="#2878C7"/>
+    </linearGradient>
+  </defs>
+</svg>

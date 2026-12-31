@@ -1,42 +1,31 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import { BusinessProvider } from './context/BusinessContext';
-import { AppLayout } from './components/layout/AppLayout';
-import { LandingPage } from './pages/Landing/LandingPage';
-import { OverviewPage } from './pages/Overview/OverviewPage';
-import { SalesPage } from './pages/Sales/SalesPage';
-import { InventoryPage } from './pages/Inventory/InventoryPage';
-import { CustomersPage } from './pages/Customers/CustomersPage';
-import { SuppliersPage } from './pages/Suppliers/SuppliersPage';
-import { PurchasesPage } from './pages/Purchases/PurchasesPage';
-import { StaffPage } from './pages/Staff/StaffPage';
-import { AttendancePage } from './pages/Attendance/AttendancePage';
-import { PayrollPage } from './pages/Payroll/PayrollPage';
-import { ReportsPage } from './pages/Reports/ReportsPage';
-import { SettingsPage } from './pages/Settings/SettingsPage';
+import { ChatbotWidget } from './components/nova/ChatbotWidget';
+import { CartProvider } from './context/CartContext';
+import { CartPage } from './pages/nova/CartPage';
+import { HelpCentrePage } from './pages/nova/HelpCentrePage';
+import { HomePage } from './pages/nova/HomePage';
+import { OrdersPage } from './pages/nova/OrdersPage';
+import { ProductDetailsPage } from './pages/nova/ProductDetailsPage';
+import { ProductsPage } from './pages/nova/ProductsPage';
+import { StorePage } from './pages/nova/StorePage';
 
 export function App() {
   return (
-    <BusinessProvider>
+    <CartProvider>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route element={<AppLayout />}>
-            <Route path="/dashboard" element={<OverviewPage />} />
-            <Route path="/sales" element={<SalesPage />} />
-            <Route path="/inventory" element={<InventoryPage />} />
-            <Route path="/customers" element={<CustomersPage />} />
-            <Route path="/suppliers" element={<SuppliersPage />} />
-            <Route path="/purchases" element={<PurchasesPage />} />
-            <Route path="/staff" element={<StaffPage />} />
-            <Route path="/attendance" element={<AttendancePage />} />
-            <Route path="/payroll" element={<PayrollPage />} />
-            <Route path="/reports" element={<ReportsPage />} />
-            <Route path="/settings" element={<SettingsPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/store" element={<StorePage />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/products/:id" element={<ProductDetailsPage />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="/help" element={<HelpCentrePage />} />
+          <Route path="/orders" element={<OrdersPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        <ChatbotWidget />
       </BrowserRouter>
-    </BusinessProvider>
+    </CartProvider>
   );
 }
 
